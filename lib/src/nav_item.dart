@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 ///   label: 'Home',
 ///   activeIcon: IconlyBold.home,
 ///   inactiveIcon: IconlyLight.home,
+///   badge: '3',
 /// )
 /// ```
 class NavItem {
@@ -34,10 +35,14 @@ class NavItem {
   /// Optional tooltip displayed on long press.
   final String? tooltip;
 
+  /// Optional badge text (e.g., '3', 'New') shown on the icon.
+  final String? badge;
+
   const NavItem({
     required this.label,
     required this.activeIcon,
     required this.inactiveIcon,
     this.tooltip,
+    this.badge,
   });
 }

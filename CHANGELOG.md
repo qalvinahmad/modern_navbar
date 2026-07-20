@@ -1,3 +1,16 @@
+## 1.1.0
+
+- Added 7 preset configurations: Bank, Financial, Health, Shop, MinimalShopping, Workout, Tool.
+- Each preset has pre-configured colors, icons, and layout for its use case.
+- `BankBottomNav` - Banking/payments with glowing circle center button.
+- `FinancialBottomNav` - Trading/analytics with oval glow center button.
+- `HealthBottomNav` - Health/fitness with solid black center play button.
+- `ShopBottomNav` - E-commerce with highlighted pill center and badge support.
+- `MinimalShoppingNav` - Shopping with detached cart button and badge.
+- `WorkoutBottomNav` - Sports with action-driven "Start" button.
+- `ToolBottomNav` - Photo editing with dark oval center button.
+- Added `badge` field to `NavItem`.
+
 ## 1.0.0
 
 - Initial release.

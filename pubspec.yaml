@@ -1,6 +1,6 @@
 name: modern_navbar
 description: A highly customizable modern bottom navigation bar for Flutter with pill-shaped design, detached action button, Lottie animation support, and dark/light theme. Works on mobile, web, and desktop.
-version: 1.0.0
+version: 1.1.0
 homepage: https://github.com/qalvinahmad/modern_navbar
 repository: https://github.com/qalvinahmad/modern_navbar
 issue_tracker: https://github.com/qalvinahmad/modern_navbar/issues
