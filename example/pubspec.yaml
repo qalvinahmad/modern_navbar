@@ -1,0 +1,21 @@
+name: modern_navbar_example
+description: Demonstrates how to use the modern_navbar package.
+
+publish_to: 'none'
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  modern_navbar:
+    path: ../
+  iconly: ^1.0.1
+  lottie: ^3.0.0
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
