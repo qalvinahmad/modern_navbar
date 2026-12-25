@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 
 import 'nav_item.dart';
+import 'nav_support.dart';
 
 /// A utility-focused navigation bar with a vibrant circular center button.
 ///
@@ -12,34 +12,34 @@ class BankBottomNav extends StatelessWidget {
   /// Navigation items to be split equally on the left and right of the center item.
   /// Typically an even number of items (e.g., 4 items).
   final List<NavItem> items;
-  
+
   /// The distinct center action item.
   final NavItem centerItem;
-  
+
   /// Current active index of the navigation items.
   final int currentIndex;
-  
+
   /// Callback when a side navigation tab is tapped.
   final ValueChanged<int>? onTap;
-  
+
   /// Callback when the center action button is tapped.
   final VoidCallback? onCenterTap;
-  
+
   /// Background color of the entire pill container.
   final Color backgroundColor;
-  
+
   /// Primary color used for active side items and center button background/glow.
   final Color primaryColor;
-  
+
   /// Icon color inside the center action button.
   final Color centerIconColor;
-  
+
   /// Color of inactive icons and text for side items.
   final Color inactiveColor;
-  
+
   /// Height of the navigation pill.
   final double height;
-  
+
   /// Outer padding for the entire widget.
   final EdgeInsetsGeometry padding;
 
@@ -55,7 +55,8 @@ class BankBottomNav extends StatelessWidget {
     this.centerIconColor = Colors.white,
     this.inactiveColor = const Color(0xFF9E9E9E), // Gray
     this.height = 76,
-    this.padding = const EdgeInsets.only(left: 16, right: 16, bottom: 24, top: 12),
+    this.padding =
+        const EdgeInsets.only(left: 16, right: 16, bottom: 24, top: 12),
   });
 
   @override
@@ -92,13 +93,14 @@ class BankBottomNav extends StatelessWidget {
                 final isSelected = currentIndex == index;
 
                 return Expanded(
-                  child: GestureDetector(
+                  child: NavTapTarget(
+                    item: item,
+                    selected: isSelected,
                     onTap: () {
                       if (currentIndex != index && onTap != null) {
                         onTap!(index);
                       }
                     },
-                    behavior: HitTestBehavior.opaque,
                     child: _BankTab(
                       item: item,
                       isSelected: isSelected,
@@ -112,7 +114,8 @@ class BankBottomNav extends StatelessWidget {
               // Center Action Button
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: GestureDetector(
+                child: NavTapTarget(
+                  item: centerItem,
                   onTap: onCenterTap,
                   child: Container(
                     height: height - 16,
@@ -136,7 +139,11 @@ class BankBottomNav extends StatelessWidget {
                       ],
                     ),
                     child: Center(
-                      child: _buildIcon(centerItem.activeIcon, centerIconColor, size: 26),
+                      child: withNavBadge(
+                        buildNavIcon(
+                            centerItem.activeIcon, centerIconColor, 26),
+                        centerItem.badge,
+                      ),
                     ),
                   ),
                 ),
@@ -149,13 +156,14 @@ class BankBottomNav extends StatelessWidget {
                 final isSelected = currentIndex == index;
 
                 return Expanded(
-                  child: GestureDetector(
+                  child: NavTapTarget(
+                    item: item,
+                    selected: isSelected,
                     onTap: () {
                       if (currentIndex != index && onTap != null) {
                         onTap!(index);
                       }
                     },
-                    behavior: HitTestBehavior.opaque,
                     child: _BankTab(
                       item: item,
                       isSelected: isSelected,
@@ -170,24 +178,6 @@ class BankBottomNav extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  Widget _buildIcon(dynamic icon, Color color, {double size = 24}) {
-    if (icon is String) {
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: Lottie.asset(
-          icon,
-          width: size,
-          height: size,
-        ),
-      );
-    } else if (icon is IconData) {
-      return Icon(icon, color: color, size: size);
-    } else if (icon is Widget) {
-      return icon;
-    }
-    return SizedBox(width: size, height: size);
   }
 }
 
@@ -209,43 +199,28 @@ class _BankTab extends StatelessWidget {
     final color = isSelected ? primaryColor : inactiveColor;
     final icon = isSelected ? item.activeIcon : item.inactiveIcon;
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
-          child: _buildIcon(icon, color),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          item.label,
-          style: TextStyle(
-            color: color,
-            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-            fontSize: 10,
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+            child: withNavBadge(buildNavIcon(icon, color, 24), item.badge),
           ),
-        ),
-      ],
+          const SizedBox(height: 4),
+          Text(
+            item.label,
+            style: TextStyle(
+              color: color,
+              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+              fontSize: 10,
+            ),
+          ),
+        ],
+      ),
     );
-  }
-
-  Widget _buildIcon(dynamic icon, Color color) {
-    if (icon is String) {
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: Lottie.asset(
-          icon,
-          width: 24,
-          height: 24,
-        ),
-      );
-    } else if (icon is IconData) {
-      return Icon(icon, color: color, size: 24);
-    } else if (icon is Widget) {
-      return icon;
-    }
-    return const SizedBox(width: 24, height: 24);
   }
 }

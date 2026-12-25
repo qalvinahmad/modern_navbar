@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+
+import 'nav_support.dart';
 
 /// A detached circular action button for the navigation bar.
 ///
@@ -17,7 +18,7 @@ import 'package:lottie/lottie.dart';
 class DetachedButton extends StatelessWidget {
   /// The icon to display.
   ///
-  /// Can be [IconData] or a [String] Lottie asset path.
+  /// Can be [IconData], a [String] Lottie asset path or a [Widget].
   final dynamic icon;
 
   /// Size of the icon.
@@ -78,67 +79,53 @@ class DetachedButton extends StatelessWidget {
 
     final iconColor = isActive ? activeColor : inactiveColor;
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.center,
-        children: [
-          // Circular button
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOutCubic,
-            height: size,
-            width: size,
-            decoration: BoxDecoration(
-              color: effectiveBgColor,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.12),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Center(
-              child: _buildIcon(icon, iconColor),
-            ),
-          ),
-
-          // Badge
-          if (label != null)
-            Positioned(
-              bottom: -4,
-              child: _Badge(
-                label: label!,
-                color: badgeColor,
-                showShimmer: showShimmer,
-                shimmerDuration: shimmerDuration,
+    return Semantics(
+      container: true,
+      button: true,
+      selected: isActive,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.center,
+          children: [
+            // Circular button
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
+              height: size,
+              width: size,
+              decoration: BoxDecoration(
+                color: effectiveBgColor,
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.12),
+                    blurRadius: 10,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: buildNavIcon(icon, iconColor, iconSize),
               ),
             ),
-        ],
+
+            // Badge
+            if (label != null)
+              Positioned(
+                bottom: -4,
+                child: _Badge(
+                  label: label!,
+                  color: badgeColor,
+                  showShimmer: showShimmer,
+                  shimmerDuration: shimmerDuration,
+                ),
+              ),
+          ],
+        ),
       ),
     );
-  }
-
-  Widget _buildIcon(dynamic icon, Color color) {
-    if (icon is String) {
-      // Lottie asset
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: Lottie.asset(
-          icon,
-          width: iconSize,
-          height: iconSize,
-        ),
-      );
-    } else if (icon is IconData) {
-      return Icon(icon, color: color, size: iconSize);
-    } else if (icon is Widget) {
-      return icon;
-    }
-    return const SizedBox.shrink();
   }
 }
 
@@ -239,9 +226,9 @@ class _ShimmerWrapperState extends State<_ShimmerWrapper>
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: const [
-                Colors.transparent,
+                Color(0x00FFFFFF),
                 Colors.white,
-                Colors.transparent,
+                Color(0x00FFFFFF),
               ],
               stops: [
                 (_controller.value - 0.3).clamp(0.0, 1.0),

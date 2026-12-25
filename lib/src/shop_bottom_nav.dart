@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 
 import 'nav_item.dart';
+import 'nav_support.dart';
 
 /// A commerce-first bottom navigation bar inspired by "Shop Market" design.
 ///
@@ -11,11 +11,11 @@ import 'nav_item.dart';
 /// ```dart
 /// ShopBottomNav(
 ///   items: [
-///     NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-///     NavItem(label: 'Explore', activeIcon: IconlyBold.discovery, inactiveIcon: IconlyLight.discovery),
-///     NavItem(label: 'Cart', activeIcon: IconlyBold.buy, inactiveIcon: IconlyLight.buy, badge: '3'),
-///     NavItem(label: 'Saved', activeIcon: IconlyBold.bookmark, inactiveIcon: IconlyLight.bookmark),
-///     NavItem(label: 'Profile', activeIcon: IconlyBold.profile, inactiveIcon: IconlyLight.profile),
+///     NavItem(label: 'Home', activeIcon: Icons.home_rounded, inactiveIcon: Icons.home_outlined),
+///     NavItem(label: 'Explore', activeIcon: Icons.explore, inactiveIcon: Icons.explore_outlined),
+///     NavItem(label: 'Cart', activeIcon: Icons.shopping_cart, inactiveIcon: Icons.shopping_cart_outlined, badge: '3'),
+///     NavItem(label: 'Saved', activeIcon: Icons.bookmark, inactiveIcon: Icons.bookmark_border),
+///     NavItem(label: 'Profile', activeIcon: Icons.person, inactiveIcon: Icons.person_outline),
 ///   ],
 ///   currentIndex: 0,
 ///   highlightedIndex: 2,
@@ -72,7 +72,8 @@ class ShopBottomNav extends StatelessWidget {
     this.selectedColor = const Color(0xFF1C1C1E),
     this.unselectedColor = const Color(0xFF8E8E93),
     this.barHeight = 72,
-    this.padding = const EdgeInsets.only(left: 24, right: 24, bottom: 24, top: 10),
+    this.padding =
+        const EdgeInsets.only(left: 24, right: 24, bottom: 24, top: 10),
     this.avatarBuilder,
   });
 
@@ -158,53 +159,24 @@ class _ShopTabItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = isSelected || isHighlighted ? selectedColor : unselectedColor;
     final fontWeight = isSelected ? FontWeight.bold : FontWeight.w500;
-    
+
     Widget iconWidget;
-    
+
     // 1. Check if a custom avatar builder is provided and handles this index
     if (avatarBuilder != null) {
       final customAvatar = avatarBuilder!(index, isSelected);
       iconWidget = customAvatar;
     } else {
       // 2. Otherwise, build the standard icon (Lottie, IconData, or generic Widget)
-      iconWidget = _buildIcon(
+      iconWidget = buildNavIcon(
         isSelected ? item.activeIcon : item.inactiveIcon,
         color,
+        24,
       );
     }
 
     // 3. Render the notification badge if the item has one configured
-    if (item.badge != null && item.badge!.isNotEmpty) {
-      iconWidget = Stack(
-        clipBehavior: Clip.none,
-        children: [
-          iconWidget,
-          // Position the badge at the top-right corner of the icon
-          Positioned(
-            right: -6,
-            top: -4,
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: badgeColor,
-                shape: BoxShape.circle,
-                // Add a white border to make the badge pop against the background
-                border: Border.all(color: Colors.white, width: 1.5),
-              ),
-              child: Text(
-                item.badge!,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 8,
-                  fontWeight: FontWeight.bold,
-                  height: 1,
-                ),
-              ),
-            ),
-          ),
-        ],
-      );
-    }
+    iconWidget = withNavBadge(iconWidget, item.badge, color: badgeColor);
 
     // 4. Combine the icon (and badge) with the text label vertically
     Widget content = Column(
@@ -236,34 +208,17 @@ class _ShopTabItem extends StatelessWidget {
       );
     }
 
-    return GestureDetector(
+    return NavTapTarget(
+      item: item,
+      selected: isSelected,
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Center(
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeOutCubic,
-          child: content,
+          child: FittedBox(fit: BoxFit.scaleDown, child: content),
         ),
       ),
     );
-  }
-
-  Widget _buildIcon(dynamic icon, Color color) {
-    if (icon is String) {
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: Lottie.asset(
-          icon,
-          width: 24,
-          height: 24,
-        ),
-      );
-    } else if (icon is IconData) {
-      return Icon(icon, color: color, size: 24);
-    } else if (icon is Widget) {
-      return icon;
-    }
-    return const SizedBox(width: 24, height: 24);
   }
 }

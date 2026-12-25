@@ -1,274 +1,181 @@
 # modern_navbar
 
-A highly customizable modern bottom navigation bar for Flutter with pill-shaped design, detached action button, Lottie animation support, dark/light theme, and 7 ready-to-use presets.
+Eight ready-made bottom navigation bars for Flutter. They share one `NavItem`
+model, take Material icons, Lottie files or your own widgets, and support
+badges and tooltips.
 
-## Features
+![The eight navigation bars from the example app](https://raw.githubusercontent.com/qalvinahmad/modern_navbar/main/screenshots/example.png)
 
-- Pill-shaped container with animated tab selection
-- Detached circular action button with optional badge and shimmer
-- Lottie animation support for all icons (tabs + detached button)
-- Dark/light theme with adaptive colors
-- Avatar builder for profile tabs
-- **7 preset configurations** for common app categories
-- Works on Flutter mobile, web, and desktop
-- Tooltip support on tabs
+| Widget | Layout |
+|---|---|
+| `ModernBottomNav` | Pill with a labelled active tab and an optional separate round button |
+| `BankBottomNav` | Round center button with a glow |
+| `FinancialBottomNav` | Oval center button with a glow |
+| `HealthBottomNav` | Solid round center button |
+| `ToolBottomNav` | Wide dark center button |
+| `ShopBottomNav` | One tab highlighted with a colored background |
+| `MinimalShoppingNav` | Labelled active tab and a separate cart button |
+| `WorkoutBottomNav` | Icon tabs and a text button with an arrow |
 
-## Presets
-
-| Preset | Style | Use Case |
-|---|---|---|
-| `ModernBottomNav` | Detached action button | General purpose, fitness apps |
-| `BankBottomNav` | Glowing circle center | Banking, payments |
-| `FinancialBottomNav` | Oval glow center | Trading, finance, analytics |
-| `HealthBottomNav` | Solid black center | Health, fitness, media players |
-| `ShopBottomNav` | Highlighted pill center | E-commerce, marketplaces |
-| `MinimalShoppingNav` | Detached cart with badge | Shopping, minimal design |
-| `WorkoutBottomNav` | Action button with arrow | Sports, workout apps |
-| `ToolBottomNav` | Dark oval center | Photo editing, creative tools |
-
-## Installation
-
-```yaml
-dependencies:
-  modern_navbar: ^1.0.0
-```
+## Install
 
 ```bash
-flutter pub get
+flutter pub add modern_navbar
 ```
 
-## Usage
+Needs Flutter 3.27 or newer. The package depends on
+[lottie](https://pub.dev/packages/lottie).
 
-### Basic
+## Use
 
 ```dart
+import 'package:flutter/material.dart';
 import 'package:modern_navbar/modern_navbar.dart';
 
-ModernBottomNav(
-  items: const [
-    NavItem(label: 'Home', activeIcon: Icons.home, inactiveIcon: Icons.home_outlined),
-    NavItem(label: 'Chat', activeIcon: Icons.chat, inactiveIcon: Icons.chat_outlined),
-    NavItem(label: 'Profile', activeIcon: Icons.person, inactiveIcon: Icons.person_outline),
-  ],
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-)
+void main() => runApp(const MaterialApp(home: HomePage()));
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(child: Text('Tab $_index')),
+      bottomNavigationBar: ModernBottomNav(
+        items: const [
+          NavItem(
+            label: 'Home',
+            activeIcon: Icons.home,
+            inactiveIcon: Icons.home_outlined,
+          ),
+          NavItem(
+            label: 'Chat',
+            activeIcon: Icons.chat,
+            inactiveIcon: Icons.chat_outlined,
+            badge: '3',
+            tooltip: 'Messages',
+          ),
+        ],
+        currentIndex: _index,
+        onTap: (index) => setState(() => _index = index),
+      ),
+    );
+  }
+}
 ```
 
-### Bank Preset
+`onTap` is not called for the tab that is already selected.
+
+### A bar with a center button
+
+`BankBottomNav`, `FinancialBottomNav`, `HealthBottomNav` and `ToolBottomNav`
+work the same way. `items` are split over both sides, so use an even number.
 
 ```dart
 BankBottomNav(
   items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-    NavItem(label: 'Goals', activeIcon: IconlyBold.chart, inactiveIcon: IconlyLight.chart),
-    NavItem(label: 'Bills', activeIcon: IconlyBold.paper, inactiveIcon: IconlyLight.paper),
-    NavItem(label: 'Search', activeIcon: IconlyBold.search, inactiveIcon: IconlyLight.search),
+    NavItem(label: 'Home', activeIcon: Icons.home, inactiveIcon: Icons.home_outlined),
+    NavItem(label: 'Search', activeIcon: Icons.search, inactiveIcon: Icons.search),
   ],
   centerItem: const NavItem(
     label: 'Transfer',
-    activeIcon: IconlyBold.swap,
-    inactiveIcon: IconlyLight.swap,
+    activeIcon: Icons.swap_horiz,
+    inactiveIcon: Icons.swap_horiz,
   ),
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-  onCenterTap: () => print('Quick Transfer'),
+  currentIndex: 0,
+  onTap: (index) {},
+  onCenterTap: () {},
 )
 ```
 
-### Financial Preset
-
-```dart
-FinancialBottomNav(
-  items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-    NavItem(label: 'Explore', activeIcon: IconlyBold.discovery, inactiveIcon: IconlyLight.discovery),
-    NavItem(label: 'Analyze', activeIcon: IconlyBold.chart, inactiveIcon: IconlyLight.chart),
-    NavItem(label: 'Jobs', activeIcon: IconlyBold.work, inactiveIcon: IconlyLight.work),
-  ],
-  centerItem: const NavItem(
-    label: 'Swap',
-    activeIcon: IconlyBold.swap,
-    inactiveIcon: IconlyLight.swap,
-  ),
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-  onCenterTap: () => print('Exchange'),
-)
-```
-
-### Health Preset
-
-```dart
-HealthBottomNav(
-  items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-    NavItem(label: 'Activity', activeIcon: IconlyBold.chart, inactiveIcon: IconlyLight.chart),
-    NavItem(label: 'Nutrition', activeIcon: IconlyBold.ticket_star, inactiveIcon: IconlyLight.ticket_star),
-    NavItem(label: 'Sleep', activeIcon: IconlyBold.bookmark, inactiveIcon: IconlyLight.bookmark),
-  ],
-  centerItem: const NavItem(
-    label: 'Play',
-    activeIcon: IconlyBold.play,
-    inactiveIcon: IconlyLight.play,
-  ),
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-  onCenterTap: () => print('Start Workout'),
-)
-```
-
-### Shop Preset
-
-```dart
-ShopBottomNav(
-  items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-    NavItem(label: 'Explore', activeIcon: IconlyBold.discovery, inactiveIcon: IconlyLight.discovery),
-    NavItem(label: 'Cart', activeIcon: IconlyBold.buy, inactiveIcon: IconlyLight.buy, badge: '3'),
-    NavItem(label: 'Saved', activeIcon: IconlyBold.bookmark, inactiveIcon: IconlyLight.bookmark),
-    NavItem(label: 'Profile', activeIcon: IconlyBold.profile, inactiveIcon: IconlyLight.profile),
-  ],
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-)
-```
-
-### Minimal Shopping Preset
+### Shop and workout bars
 
 ```dart
 MinimalShoppingNav(
   items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-    NavItem(label: 'Search', activeIcon: IconlyBold.search, inactiveIcon: IconlyLight.search),
-    NavItem(label: 'Saved', activeIcon: IconlyBold.heart, inactiveIcon: IconlyLight.heart),
-    NavItem(label: 'Alerts', activeIcon: IconlyBold.notification, inactiveIcon: IconlyLight.notification),
+    NavItem(label: 'Home', activeIcon: Icons.home, inactiveIcon: Icons.home_outlined),
+    NavItem(label: 'Saved', activeIcon: Icons.favorite, inactiveIcon: Icons.favorite_border),
   ],
   cartItem: const NavItem(
     label: 'Cart',
-    activeIcon: IconlyLight.buy,
-    inactiveIcon: IconlyLight.buy,
+    activeIcon: Icons.shopping_cart,
+    inactiveIcon: Icons.shopping_cart,
     badge: '3',
   ),
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-  onCartTap: () => print('Open Cart'),
+  currentIndex: 0,
+  onTap: (index) {},
+  onCartTap: () {},
 )
-```
 
-### Workout Preset
-
-```dart
 WorkoutBottomNav(
   items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-    NavItem(label: 'Activity', activeIcon: IconlyBold.chart, inactiveIcon: IconlyLight.chart),
-    NavItem(label: 'Saved', activeIcon: IconlyBold.bookmark, inactiveIcon: IconlyLight.bookmark),
+    NavItem(label: 'Home', activeIcon: Icons.home, inactiveIcon: Icons.home_outlined),
   ],
   actionButtonText: 'Start',
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-  onActionTap: () => print('Start Workout'),
+  currentIndex: 0,
+  onTap: (index) {},
+  onActionTap: () {},
 )
 ```
 
-### Tool Preset
+`ShopBottomNav` highlights the third tab. Change it with `highlightedIndex`.
+
+### Lottie icons
+
+Pass the asset path as a string and list the file under `flutter: assets:` in
+your `pubspec.yaml`. The animation is tinted with the icon color.
 
 ```dart
-ToolBottomNav(
-  items: const [
-    NavItem(label: 'Adjust', activeIcon: IconlyBold.setting, inactiveIcon: IconlyLight.setting),
-    NavItem(label: 'Crop', activeIcon: IconlyBold.scan, inactiveIcon: IconlyLight.scan),
-    NavItem(label: 'Focus', activeIcon: IconlyBold.camera, inactiveIcon: IconlyLight.camera),
-    NavItem(label: 'Filters', activeIcon: IconlyBold.filter, inactiveIcon: IconlyLight.filter),
-  ],
-  centerItem: const NavItem(
-    label: 'Magic Edit',
-    activeIcon: IconlyBold.edit,
-    inactiveIcon: IconlyLight.edit,
-  ),
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-  onCenterTap: () => print('Magic Edit'),
+const NavItem(
+  label: 'Run',
+  activeIcon: 'assets/run.json',
+  inactiveIcon: 'assets/run.json',
 )
 ```
 
-### With Lottie Icons
+## NavItem
 
-```dart
-ModernBottomNav(
-  items: const [
-    NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-  ],
-  detachedItem: const NavItem(
-    label: 'RUN !',
-    activeIcon: 'assets/run.json',   // Lottie asset path
-    inactiveIcon: 'assets/run.json',
-  ),
-  currentIndex: _currentIndex,
-  onTap: (index) => setState(() => _currentIndex = index),
-)
-```
-
-## Properties
-
-### ModernBottomNav
-
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `items` | `List<NavItem>` | **required** | Navigation tab items |
-| `detachedItem` | `NavItem?` | `null` | Optional detached action button |
-| `currentIndex` | `int` | **required** | Currently selected tab index |
-| `onTap` | `ValueChanged<int>?` | `null` | Tab tap callback |
-| `isDark` | `bool?` | auto | Dark mode flag |
-| `selectedColor` | `Color` | `#00BFFF` | Selected tab background color |
-| `selectedTextColor` | `Color` | `Colors.white` | Selected tab text/icon color |
-| `barHeight` | `double` | `64` | Pill container height |
-| `animationDuration` | `Duration` | `250ms` | Selection animation duration |
-| `detachedButtonSize` | `double` | `64` | Detached button size |
-| `avatarBuilder` | `Widget Function(bool)?` | `null` | Custom avatar builder |
-
-### NavItem
-
-| Property | Type | Description |
+| Field | Type | Meaning |
 |---|---|---|
-| `label` | `String` | Tab label |
-| `activeIcon` | `IconData` / `String` / `Widget` | Selected state icon |
-| `inactiveIcon` | `IconData` / `String` / `Widget` | Unselected state icon |
-| `tooltip` | `String?` | Optional tooltip |
-| `badge` | `String?` | Optional badge text on icon |
+| `label` | `String` | Tab text, also read out by screen readers |
+| `activeIcon`, `inactiveIcon` | `IconData`, `String` or `Widget` | Icon, Lottie asset path or your own widget |
+| `badge` | `String?` | Small text on the icon |
+| `tooltip` | `String?` | Shown on long press or hover |
 
-### Center-Button Presets (Bank, Financial, Health, Tool)
+## ModernBottomNav
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `items` | `List<NavItem>` | **required** | Side navigation items |
-| `centerItem` | `NavItem` | **required** | Center action button item |
-| `currentIndex` | `int` | **required** | Currently selected index |
-| `onTap` | `ValueChanged<int>?` | `null` | Side tab tap callback |
-| `onCenterTap` | `VoidCallback?` | `null` | Center button tap callback |
-| `centerItemColor` | `Color` | varies | Center button background color |
+| Field | Default | Meaning |
+|---|---|---|
+| `detachedItem` | none | Separate round button. Tapping it calls `onTap` with `items.length`. Its label is shown as a pill, its badge is not used. |
+| `isDark` | from the theme | Forces the dark or light colors |
+| `barColor`, `unselectedIconColor` | from brightness | Bar and inactive icon colors |
+| `selectedColor`, `selectedTextColor` | `#00BFFF`, white | Active tab colors |
+| `barHeight`, `iconSize`, `detachedButtonSize` | 64, 22, 64 | Sizes |
+| `animationDuration` | 250 ms | Tab change animation |
+| `avatarBuilder` | none | Builds the icon of **every** tab. For one avatar, pass a widget as that item's icon. |
 
-### Workout Preset
+The other bars have their own color, height and padding options, listed in the
+[API reference](https://pub.dev/documentation/modern_navbar/latest/). They use
+fixed light colors, so set the colors yourself for a dark theme.
 
-| Property | Type | Default | Description |
-|---|---|---|---|
-| `items` | `List<NavItem>` | **required** | Left-side navigation items |
-| `actionButtonText` | `String` | **required** | Text for action button (e.g., "Start") |
-| `onActionTap` | `VoidCallback?` | `null` | Action button tap callback |
-| `actionButtonColor` | `Color` | `#E6FF00` | Action button background color |
+On screens that are too narrow, the content scales down instead of overflowing.
 
-## Platform Support
+## Example
 
-| Platform | Status |
-|---|---|
-| Android | Supported |
-| iOS | Supported |
-| Web | Supported |
-| macOS | Supported |
-| Linux | Supported |
-| Windows | Supported |
+```bash
+git clone https://github.com/qalvinahmad/modern_navbar.git
+cd modern_navbar/example
+flutter create --platforms web .
+flutter run -d chrome
+```
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT, see [LICENSE](LICENSE).

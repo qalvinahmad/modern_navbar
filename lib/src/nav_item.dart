@@ -10,8 +10,8 @@ import 'package:flutter/material.dart';
 /// ```dart
 /// NavItem(
 ///   label: 'Home',
-///   activeIcon: IconlyBold.home,
-///   inactiveIcon: IconlyLight.home,
+///   activeIcon: Icons.home_rounded,
+///   inactiveIcon: Icons.home_outlined,
 ///   badge: '3',
 /// )
 /// ```
@@ -22,7 +22,7 @@ class NavItem {
   /// Icon shown when this item is selected.
   ///
   /// Can be:
-  /// - [IconData] (e.g., `IconlyBold.home`)
+  /// - [IconData] (e.g., `Icons.home_rounded`)
   /// - [String] Lottie asset path (e.g., `'assets/run.json'`)
   /// - [Widget] for custom rendering
   final dynamic activeIcon;

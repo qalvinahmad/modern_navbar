@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:modern_navbar/modern_navbar.dart';
-import 'package:iconly/iconly.dart';
 
 void main() => runApp(const ExampleApp());
 
@@ -10,424 +9,212 @@ class ExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Modern Navbar Example',
-      theme: ThemeData(
-        colorSchemeSeed: Colors.blue,
-        useMaterial3: true,
-      ),
-      home: const ExamplePage(),
+      title: 'Modern Navbar',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Colors.blue),
+      home: const GalleryPage(),
     );
   }
 }
 
-class ExamplePage extends StatefulWidget {
-  const ExamplePage({super.key});
+const _home = NavItem(
+  label: 'Home',
+  activeIcon: Icons.home_rounded,
+  inactiveIcon: Icons.home_outlined,
+);
+const _explore = NavItem(
+  label: 'Explore',
+  activeIcon: Icons.explore,
+  inactiveIcon: Icons.explore_outlined,
+);
+const _activity = NavItem(
+  label: 'Activity',
+  activeIcon: Icons.insert_chart,
+  inactiveIcon: Icons.insert_chart_outlined,
+);
+const _saved = NavItem(
+  label: 'Saved',
+  activeIcon: Icons.bookmark,
+  inactiveIcon: Icons.bookmark_border,
+);
+const _search = NavItem(
+  label: 'Search',
+  activeIcon: Icons.search,
+  inactiveIcon: Icons.search,
+);
+const _profile = NavItem(
+  label: 'Profile',
+  activeIcon: Icons.person,
+  inactiveIcon: Icons.person_outline,
+);
+const _alerts = NavItem(
+  label: 'Alerts',
+  activeIcon: Icons.notifications,
+  inactiveIcon: Icons.notifications_none,
+  badge: '2',
+);
+const _cart = NavItem(
+  label: 'Cart',
+  activeIcon: Icons.shopping_cart,
+  inactiveIcon: Icons.shopping_cart_outlined,
+  badge: '3',
+);
 
-  @override
-  State<ExamplePage> createState() => _ExamplePageState();
-}
-
-enum NavStyle { modern, shop, minimal, workout, tool, bank, health, financial }
-
-class _ExamplePageState extends State<ExamplePage> {
-  int _currentIndex = 0;
-  NavStyle _navStyle = NavStyle.minimal;
+/// Shows every bar at once, each with its own selected tab.
+class GalleryPage extends StatelessWidget {
+  const GalleryPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Navbar Examples'),
-        actions: [
-          PopupMenuButton<NavStyle>(
-            onSelected: (NavStyle style) {
-              setState(() {
-                _navStyle = style;
-                _currentIndex = 0; // Reset index to avoid out of bounds
-              });
-            },
-            itemBuilder: (BuildContext context) => <PopupMenuEntry<NavStyle>>[
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.financial,
-                child: Text('Financial Nav (Oval Glow)'),
+    void say(String text) => ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+
+    final bars = <String, Widget Function(int, ValueChanged<int>)>{
+      'ModernBottomNav': (index, onTap) => ModernBottomNav(
+            items: const [_home, _activity, _profile],
+            detachedItem: const NavItem(
+              label: 'RUN',
+              activeIcon: Icons.directions_run,
+              inactiveIcon: Icons.directions_run,
+            ),
+            currentIndex: index,
+            onTap: onTap,
+          ),
+      'BankBottomNav': (index, onTap) => BankBottomNav(
+            items: const [_home, _activity, _alerts, _search],
+            centerItem: const NavItem(
+              label: 'Transfer',
+              activeIcon: Icons.swap_horiz,
+              inactiveIcon: Icons.swap_horiz,
+            ),
+            currentIndex: index,
+            onTap: onTap,
+            onCenterTap: () => say('Transfer'),
+          ),
+      'FinancialBottomNav': (index, onTap) => FinancialBottomNav(
+            items: const [_home, _explore, _activity, _profile],
+            centerItem: const NavItem(
+              label: 'Swap',
+              activeIcon: Icons.swap_horiz,
+              inactiveIcon: Icons.swap_horiz,
+            ),
+            currentIndex: index,
+            onTap: onTap,
+            onCenterTap: () => say('Swap'),
+          ),
+      'HealthBottomNav': (index, onTap) => HealthBottomNav(
+            items: const [_home, _activity, _saved, _profile],
+            centerItem: const NavItem(
+              label: 'Play',
+              activeIcon: Icons.play_arrow_rounded,
+              inactiveIcon: Icons.play_arrow_rounded,
+            ),
+            currentIndex: index,
+            onTap: onTap,
+            onCenterTap: () => say('Play'),
+          ),
+      'ShopBottomNav': (index, onTap) => ShopBottomNav(
+            items: const [_home, _explore, _cart, _saved, _profile],
+            currentIndex: index,
+            onTap: onTap,
+          ),
+      'MinimalShoppingNav': (index, onTap) => MinimalShoppingNav(
+            items: const [_home, _search, _saved, _alerts],
+            cartItem: _cart,
+            currentIndex: index,
+            onTap: onTap,
+            onCartTap: () => say('Cart'),
+          ),
+      'WorkoutBottomNav': (index, onTap) => WorkoutBottomNav(
+            items: const [_home, _activity, _saved],
+            actionButtonText: 'Start',
+            currentIndex: index,
+            onTap: onTap,
+            onActionTap: () => say('Start'),
+          ),
+      'ToolBottomNav': (index, onTap) => ToolBottomNav(
+            items: const [
+              NavItem(
+                label: 'Adjust',
+                activeIcon: Icons.tune,
+                inactiveIcon: Icons.tune,
               ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.health,
-                child: Text('Health Nav (Solid Center)'),
+              NavItem(
+                label: 'Crop',
+                activeIcon: Icons.crop,
+                inactiveIcon: Icons.crop,
               ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.bank,
-                child: Text('Bank Nav (Glow Center)'),
+              NavItem(
+                label: 'Focus',
+                activeIcon: Icons.center_focus_strong,
+                inactiveIcon: Icons.center_focus_weak,
               ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.tool,
-                child: Text('Tool Nav (Photo Edit)'),
-              ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.workout,
-                child: Text('Workout Nav (Action-driven)'),
-              ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.minimal,
-                child: Text('Minimal Shopping Nav'),
-              ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.shop,
-                child: Text('Shop Nav (Pill)'),
-              ),
-              const PopupMenuItem<NavStyle>(
-                value: NavStyle.modern,
-                child: Text('Modern Nav (Detached)'),
+              NavItem(
+                label: 'Filters',
+                activeIcon: Icons.palette,
+                inactiveIcon: Icons.palette_outlined,
               ),
             ],
+            centerItem: const NavItem(
+              label: 'Edit',
+              activeIcon: Icons.auto_fix_high,
+              inactiveIcon: Icons.auto_fix_high,
+            ),
+            currentIndex: index,
+            onTap: onTap,
+            onCenterTap: () => say('Edit'),
           ),
-        ],
-      ),
-      backgroundColor: const Color(0xFFF9F9FB),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Tab: $_currentIndex',
-              style: const TextStyle(fontSize: 24),
+    };
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFECEDF1),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Center(
+            child: Wrap(
+              spacing: 24,
+              runSpacing: 8,
+              children: [
+                for (final MapEntry(key: name, value: build) in bars.entries)
+                  SizedBox(width: 390, child: _Demo(name: name, build: build)),
+              ],
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Style: ${_navStyle.name}',
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
-            ),
-          ],
+          ),
         ),
       ),
-      bottomNavigationBar: _buildBottomNav(),
     );
   }
+}
 
-  Widget _buildBottomNav() {
-    switch (_navStyle) {
-      case NavStyle.financial:
-        return _buildFinancialNav();
-      case NavStyle.health:
-        return _buildHealthNav();
-      case NavStyle.bank:
-        return _buildBankNav();
-      case NavStyle.tool:
-        return _buildToolNav();
-      case NavStyle.workout:
-        return _buildWorkoutNav();
-      case NavStyle.minimal:
-        return _buildMinimalNav();
-      case NavStyle.shop:
-        return _buildShopNav();
-      case NavStyle.modern:
-        return _buildModernNav();
-    }
-  }
+class _Demo extends StatefulWidget {
+  final String name;
+  final Widget Function(int index, ValueChanged<int> onTap) build;
 
-  Widget _buildFinancialNav() {
-    return FinancialBottomNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
+  const _Demo({required this.name, required this.build});
+
+  @override
+  State<_Demo> createState() => _DemoState();
+}
+
+class _DemoState extends State<_Demo> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 24, top: 8),
+          child: Text(
+            widget.name,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+          ),
         ),
-        NavItem(
-          label: 'Explore',
-          activeIcon: IconlyBold.discovery,
-          inactiveIcon: IconlyLight.discovery,
-        ),
-        NavItem(
-          label: 'Analyze',
-          activeIcon: IconlyBold.chart,
-          inactiveIcon: IconlyLight.chart,
-        ),
-        NavItem(
-          label: 'Jobs',
-          activeIcon: IconlyBold.work,
-          inactiveIcon: IconlyLight.work,
-        ),
+        widget.build(_index, (index) => setState(() => _index = index)),
       ],
-      centerItem: const NavItem(
-        label: 'Swap',
-        activeIcon: IconlyBold.swap,
-        inactiveIcon: IconlyLight.swap,
-      ),
-      currentIndex: _currentIndex >= 4 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-      onCenterTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Financial Exchange Initiated!')),
-        );
-      },
-    );
-  }
-
-  Widget _buildHealthNav() {
-    return HealthBottomNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
-        ),
-        NavItem(
-          label: 'Activity',
-          activeIcon: IconlyBold.chart,
-          inactiveIcon: IconlyLight.chart,
-        ),
-        NavItem(
-          label: 'Nutrition',
-          activeIcon: IconlyBold.ticket_star, // Changed to a more fitting icon
-          inactiveIcon: IconlyLight.ticket_star,
-        ),
-        NavItem(
-          label: 'Sleep',
-          activeIcon: IconlyBold.bookmark, // Changed to a more fitting icon
-          inactiveIcon: IconlyLight.bookmark,
-        ),
-      ],
-      centerItem: const NavItem(
-        label: 'Play',
-        activeIcon: IconlyBold.play,
-        inactiveIcon: IconlyLight.play,
-      ),
-      currentIndex: _currentIndex >= 4 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-      onCenterTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Starting Workout / Playing Media!')),
-        );
-      },
-    );
-  }
-
-  Widget _buildBankNav() {
-    return BankBottomNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
-        ),
-        NavItem(
-          label: 'Goals',
-          activeIcon: IconlyBold.chart,
-          inactiveIcon: IconlyLight.chart,
-        ),
-        NavItem(
-          label: 'Bills',
-          activeIcon: IconlyBold.paper,
-          inactiveIcon: IconlyLight.paper,
-        ),
-        NavItem(
-          label: 'Search',
-          activeIcon: IconlyBold.search,
-          inactiveIcon: IconlyLight.search,
-        ),
-      ],
-      centerItem: const NavItem(
-        label: 'Transfer',
-        activeIcon: IconlyBold.swap,
-        inactiveIcon: IconlyLight.swap,
-      ),
-      currentIndex: _currentIndex >= 4 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-      onCenterTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Quick Transfer Modal Opened!')),
-        );
-      },
-    );
-  }
-
-  Widget _buildToolNav() {
-    return ToolBottomNav(
-      items: const [
-        NavItem(
-          label: 'Adjust',
-          activeIcon: IconlyBold.setting,
-          inactiveIcon: IconlyLight.setting,
-        ),
-        NavItem(
-          label: 'Crop',
-          activeIcon: IconlyBold.scan,
-          inactiveIcon: IconlyLight.scan,
-        ),
-        NavItem(
-          label: 'Focus',
-          activeIcon: IconlyBold.camera,
-          inactiveIcon: IconlyLight.camera,
-        ),
-        NavItem(
-          label: 'Filters',
-          activeIcon: IconlyBold.filter,
-          inactiveIcon: IconlyLight.filter,
-        ),
-      ],
-      centerItem: const NavItem(
-        label: 'Magic Edit',
-        activeIcon: IconlyBold.edit,
-        inactiveIcon: IconlyLight.edit,
-      ),
-      currentIndex: _currentIndex >= 4 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-      onCenterTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Magic Edit Mode Activated!')),
-        );
-      },
-    );
-  }
-
-  Widget _buildWorkoutNav() {
-    return WorkoutBottomNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
-        ),
-        NavItem(
-          label: 'Activity',
-          activeIcon: IconlyBold.chart,
-          inactiveIcon: IconlyLight.chart,
-        ),
-        NavItem(
-          label: 'Saved',
-          activeIcon: IconlyBold.bookmark,
-          inactiveIcon: IconlyLight.bookmark,
-        ),
-      ],
-      actionButtonText: 'Start',
-      currentIndex: _currentIndex >= 3 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-      onActionTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Start Workout!')),
-        );
-      },
-    );
-  }
-
-  Widget _buildMinimalNav() {
-    return MinimalShoppingNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
-        ),
-        NavItem(
-          label: 'Search',
-          activeIcon: IconlyBold.search,
-          inactiveIcon: IconlyLight.search,
-        ),
-        NavItem(
-          label: 'Saved',
-          activeIcon: IconlyBold.heart,
-          inactiveIcon: IconlyLight.heart,
-        ),
-        NavItem(
-          label: 'Alerts',
-          activeIcon: IconlyBold.notification,
-          inactiveIcon: IconlyLight.notification,
-        ),
-      ],
-      cartItem: const NavItem(
-        label: 'Cart',
-        activeIcon: IconlyLight.buy, // Outline icon for cart inside detached button
-        inactiveIcon: IconlyLight.buy,
-        badge: '3',
-      ),
-      currentIndex: _currentIndex >= 4 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-      onCartTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Cart tapped!')),
-        );
-      },
-    );
-  }
-
-  Widget _buildShopNav() {
-    return ShopBottomNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
-        ),
-        NavItem(
-          label: 'Explore',
-          activeIcon: IconlyBold.discovery,
-          inactiveIcon: IconlyLight.discovery,
-        ),
-        NavItem(
-          label: 'Cart',
-          activeIcon: IconlyBold.buy,
-          inactiveIcon: IconlyLight.buy,
-          badge: '3',
-        ),
-        NavItem(
-          label: 'Saved',
-          activeIcon: IconlyBold.bookmark,
-          inactiveIcon: IconlyLight.bookmark,
-        ),
-        NavItem(
-          label: 'Profile',
-          activeIcon: IconlyBold.profile,
-          inactiveIcon: IconlyLight.profile,
-        ),
-      ],
-      currentIndex: _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
-    );
-  }
-
-  Widget _buildModernNav() {
-    return ModernBottomNav(
-      items: const [
-        NavItem(
-          label: 'Home',
-          activeIcon: IconlyBold.home,
-          inactiveIcon: IconlyLight.home,
-        ),
-        NavItem(
-          label: 'Analytic',
-          activeIcon: IconlyBold.chart,
-          inactiveIcon: IconlyLight.chart,
-        ),
-        NavItem(
-          label: 'Profile',
-          activeIcon: IconlyBold.profile,
-          inactiveIcon: IconlyLight.profile,
-        ),
-      ],
-      detachedItem: const NavItem(
-        label: 'RUN !',
-        activeIcon: IconlyBold.play,
-        inactiveIcon: IconlyLight.play,
-      ),
-      currentIndex: _currentIndex >= 3 ? 0 : _currentIndex,
-      onTap: (index) {
-        setState(() => _currentIndex = index);
-      },
     );
   }
 }

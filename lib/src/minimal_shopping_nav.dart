@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 
 import 'nav_item.dart';
+import 'nav_support.dart';
 
 /// A minimalist split navigation bar for shopping apps.
 ///
@@ -11,34 +11,34 @@ import 'nav_item.dart';
 class MinimalShoppingNav extends StatelessWidget {
   /// Navigation items for the main pill container.
   final List<NavItem> items;
-  
+
   /// The detached cart item for the right side circular button.
   final NavItem cartItem;
-  
+
   /// Current active index in the main pill.
   final int currentIndex;
-  
+
   /// Callback when a tab in the main pill is tapped.
   final ValueChanged<int>? onTap;
-  
+
   /// Callback when the cart button is tapped.
   final VoidCallback? onCartTap;
-  
+
   /// Background color of the pill and circle.
   final Color backgroundColor;
-  
+
   /// Color of active icon and text.
   final Color activeColor;
-  
+
   /// Color of inactive icons.
   final Color inactiveColor;
-  
+
   /// Color of the badge background.
   final Color badgeColor;
-  
+
   /// Height of the navigation elements.
   final double height;
-  
+
   /// Outer padding for the entire widget.
   final EdgeInsetsGeometry padding;
 
@@ -54,7 +54,8 @@ class MinimalShoppingNav extends StatelessWidget {
     this.inactiveColor = const Color(0xFF9E9E9E), // Gray
     this.badgeColor = const Color(0xFFFF3B30), // Red
     this.height = 70,
-    this.padding = const EdgeInsets.only(left: 20, right: 20, bottom: 24, top: 12),
+    this.padding =
+        const EdgeInsets.only(left: 20, right: 20, bottom: 24, top: 12),
   });
 
   @override
@@ -80,25 +81,27 @@ class MinimalShoppingNav extends StatelessWidget {
                   ],
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                child: NavFitRow(
+                  alignment: MainAxisAlignment.spaceBetween,
                   children: items.asMap().entries.map((entry) {
                     final index = entry.key;
                     final item = entry.value;
                     final isSelected = currentIndex == index;
 
-                    return GestureDetector(
+                    return NavTapTarget(
+                      item: item,
+                      selected: isSelected,
                       onTap: () {
                         if (currentIndex != index && onTap != null) {
                           onTap!(index);
                         }
                       },
-                      behavior: HitTestBehavior.opaque,
                       child: _ExpandableTab(
                         item: item,
                         isSelected: isSelected,
                         activeColor: activeColor,
                         inactiveColor: inactiveColor,
+                        badgeColor: badgeColor,
                       ),
                     );
                   }).toList(),
@@ -106,9 +109,10 @@ class MinimalShoppingNav extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 16),
-            
+
             // Detached Cart Button
-            GestureDetector(
+            NavTapTarget(
+              item: cartItem,
               onTap: onCartTap,
               child: Container(
                 height: height,
@@ -125,10 +129,11 @@ class MinimalShoppingNav extends StatelessWidget {
                   ],
                 ),
                 child: Center(
-                  child: _CartIconWithBadge(
-                    item: cartItem,
-                    iconColor: activeColor,
-                    badgeColor: badgeColor,
+                  child: withNavBadge(
+                    buildNavIcon(cartItem.activeIcon, activeColor, 26),
+                    cartItem.badge,
+                    color: badgeColor,
+                    fontSize: 10,
                   ),
                 ),
               ),
@@ -145,12 +150,14 @@ class _ExpandableTab extends StatelessWidget {
   final bool isSelected;
   final Color activeColor;
   final Color inactiveColor;
+  final Color badgeColor;
 
   const _ExpandableTab({
     required this.item,
     required this.isSelected,
     required this.activeColor,
     required this.inactiveColor,
+    required this.badgeColor,
   });
 
   @override
@@ -166,13 +173,19 @@ class _ExpandableTab extends StatelessWidget {
         vertical: 8,
       ),
       decoration: BoxDecoration(
-        color: isSelected ? activeColor.withValues(alpha: 0.05) : Colors.transparent,
+        color: isSelected
+            ? activeColor.withValues(alpha: 0.05)
+            : Colors.transparent,
         borderRadius: BorderRadius.circular(30),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildIcon(icon, color),
+          withNavBadge(
+            buildNavIcon(icon, color, 24),
+            item.badge,
+            color: badgeColor,
+          ),
           // Use ClipRect & AnimatedSize or similar for smooth expansion
           AnimatedSize(
             duration: const Duration(milliseconds: 300),
@@ -193,92 +206,6 @@ class _ExpandableTab extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildIcon(dynamic icon, Color color) {
-    if (icon is String) {
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: Lottie.asset(
-          icon,
-          width: 24,
-          height: 24,
-        ),
-      );
-    } else if (icon is IconData) {
-      return Icon(icon, color: color, size: 24);
-    } else if (icon is Widget) {
-      return icon;
-    }
-    return const SizedBox(width: 24, height: 24);
-  }
-}
-
-class _CartIconWithBadge extends StatelessWidget {
-  final NavItem item;
-  final Color iconColor;
-  final Color badgeColor;
-
-  const _CartIconWithBadge({
-    required this.item,
-    required this.iconColor,
-    required this.badgeColor,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    Widget iconWidget;
-    
-    // Default cart icon rendering
-    if (item.activeIcon is String) {
-      iconWidget = ColorFiltered(
-        colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
-        child: Lottie.asset(
-          item.activeIcon,
-          width: 26,
-          height: 26,
-        ),
-      );
-    } else if (item.activeIcon is IconData) {
-      iconWidget = Icon(item.activeIcon, color: iconColor, size: 26);
-    } else if (item.activeIcon is Widget) {
-      iconWidget = item.activeIcon;
-    } else {
-      iconWidget = const SizedBox(width: 26, height: 26);
-    }
-
-    if (item.badge == null || item.badge!.isEmpty) {
-      return iconWidget;
-    }
-
-    return Stack(
-      clipBehavior: Clip.none,
-      alignment: Alignment.center,
-      children: [
-        iconWidget,
-        Positioned(
-          right: -8,
-          top: -6,
-          child: Container(
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-              color: badgeColor,
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white, width: 2),
-            ),
-            child: Text(
-              item.badge!,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 10,
-                fontWeight: FontWeight.bold,
-                height: 1,
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

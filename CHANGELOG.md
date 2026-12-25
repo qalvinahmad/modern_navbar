@@ -1,3 +1,17 @@
+## Unreleased
+
+- Fixed overflows on narrow screens. `MinimalShoppingNav` overflowed on 360 px
+  wide phones, others on 320 px. The content now scales down.
+- `NavItem.badge` and `NavItem.tooltip` now work in every bar. Badges were only
+  shown by `ShopBottomNav` and on the cart, tooltips only by `ModernBottomNav`.
+- Tabs are announced to screen readers as buttons with a label and state.
+- `ModernBottomNav.isDark` now also applies to the detached button.
+- The shimmer on the detached button no longer darkens the label.
+- Corrected the minimum versions to Flutter 3.27 and Dart 3.6. Older versions
+  never compiled.
+- The example no longer uses `iconly`, which does not compile on current
+  Flutter.
+
 ## 1.1.0
 
 - Added 7 preset configurations: Bank, Financial, Health, Shop, MinimalShopping, Workout, Tool.

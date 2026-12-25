@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 
 import 'nav_item.dart';
+import 'nav_support.dart';
 import 'detached_button.dart';
 
 /// A highly customizable modern bottom navigation bar.
@@ -16,9 +16,9 @@ import 'detached_button.dart';
 /// ```dart
 /// ModernBottomNav(
 ///   items: [
-///     NavItem(label: 'Home', activeIcon: IconlyBold.home, inactiveIcon: IconlyLight.home),
-///     NavItem(label: 'Analytic', activeIcon: IconlyBold.chart, inactiveIcon: IconlyLight.chart),
-///     NavItem(label: 'Profile', activeIcon: IconlyBold.profile, inactiveIcon: IconlyLight.profile),
+///     NavItem(label: 'Home', activeIcon: Icons.home_rounded, inactiveIcon: Icons.home_outlined),
+///     NavItem(label: 'Analytic', activeIcon: Icons.insert_chart, inactiveIcon: Icons.insert_chart_outlined),
+///     NavItem(label: 'Profile', activeIcon: Icons.person, inactiveIcon: Icons.person_outline),
 ///   ],
 ///   detachedItem: NavItem(label: 'RUN !', activeIcon: 'assets/run.json', inactiveIcon: 'assets/run.json'),
 ///   currentIndex: 0,
@@ -43,7 +43,7 @@ class ModernBottomNav extends StatelessWidget {
 
   /// Whether the app is in dark mode.
   ///
-  /// When null, uses [MediaQuery.brightness] to detect automatically.
+  /// When null, follows the brightness of the surrounding [Theme].
   final bool? isDark;
 
   /// Background color of the pill container.
@@ -75,7 +75,10 @@ class ModernBottomNav extends StatelessWidget {
   /// Icon size for tab icons.
   final double iconSize;
 
-  /// Builder for custom profile/avatar icon when selected.
+  /// Builds the icon of every tab, replacing the icons in [items].
+  ///
+  /// For an avatar on a single tab, pass a widget as that item's
+  /// [NavItem.activeIcon] and [NavItem.inactiveIcon] instead.
   final Widget Function(bool isSelected)? avatarBuilder;
 
   const ModernBottomNav({
@@ -90,7 +93,8 @@ class ModernBottomNav extends StatelessWidget {
     this.selectedTextColor = Colors.white,
     this.unselectedIconColor,
     this.barHeight = 64,
-    this.padding = const EdgeInsets.only(left: 36, right: 36, bottom: 16, top: 10),
+    this.padding =
+        const EdgeInsets.only(left: 36, right: 36, bottom: 16, top: 10),
     this.animationDuration = const Duration(milliseconds: 250),
     this.detachedButtonSize = 64,
     this.iconSize = 22,
@@ -99,11 +103,12 @@ class ModernBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final brightness = isDark ?? Theme.of(context).brightness == Brightness.dark;
-    final effectiveBarColor =
-        barColor ?? (brightness ? const Color(0xFF2C2C2E) : const Color(0xFFE8E8ED));
-    final effectiveUnselectedColor =
-        unselectedIconColor ?? (brightness ? Colors.white54 : Colors.grey[600]!);
+    final brightness =
+        isDark ?? Theme.of(context).brightness == Brightness.dark;
+    final effectiveBarColor = barColor ??
+        (brightness ? const Color(0xFF2C2C2E) : const Color(0xFFE8E8ED));
+    final effectiveUnselectedColor = unselectedIconColor ??
+        (brightness ? Colors.white54 : Colors.grey[600]!);
 
     return SafeArea(
       child: Padding(
@@ -128,8 +133,8 @@ class ModernBottomNav extends StatelessWidget {
                   ],
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                child: NavFitRow(
+                  alignment: MainAxisAlignment.spaceEvenly,
                   children: items.asMap().entries.map((entry) {
                     final index = entry.key;
                     final item = entry.value;
@@ -161,6 +166,9 @@ class ModernBottomNav extends StatelessWidget {
                 inactiveColor: brightness ? Colors.white : Colors.grey[700]!,
                 badgeColor: selectedColor,
                 size: detachedButtonSize,
+                backgroundColor: brightness
+                    ? const Color(0xFF2C2C2E)
+                    : const Color(0xFFE8E8ED),
                 onTap: () => _onItemTap(items.length),
               ),
             ],
@@ -208,25 +216,18 @@ class _TabItem extends StatelessWidget {
     if (avatarBuilder != null) {
       iconWidget = avatarBuilder!(isSelected);
     } else {
-      iconWidget = _buildIcon(
+      iconWidget = buildNavIcon(
         isSelected ? item.activeIcon : item.inactiveIcon,
         isSelected ? selectedTextColor : unselectedIconColor,
+        iconSize,
       );
-
-      if (isSelected && avatarBuilder != null) {
-        iconWidget = Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: selectedTextColor, width: 1.5),
-          ),
-          child: iconWidget,
-        );
-      }
     }
+    iconWidget = withNavBadge(iconWidget, item.badge);
 
-    Widget tab = GestureDetector(
+    return NavTapTarget(
+      item: item,
+      selected: isSelected,
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: AnimatedContainer(
         duration: animationDuration,
         curve: Curves.easeOutCubic,
@@ -256,29 +257,5 @@ class _TabItem extends StatelessWidget {
         ),
       ),
     );
-
-    if (item.tooltip != null) {
-      tab = Tooltip(message: item.tooltip!, child: tab);
-    }
-
-    return tab;
-  }
-
-  Widget _buildIcon(dynamic icon, Color color) {
-    if (icon is String) {
-      return ColorFiltered(
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-        child: Lottie.asset(
-          icon,
-          width: iconSize,
-          height: iconSize,
-        ),
-      );
-    } else if (icon is IconData) {
-      return Icon(icon, color: color, size: iconSize);
-    } else if (icon is Widget) {
-      return icon;
-    }
-    return const SizedBox.shrink();
   }
 }
