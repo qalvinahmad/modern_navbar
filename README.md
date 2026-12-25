@@ -169,6 +169,11 @@ On screens that are too narrow, the content scales down instead of overflowing.
 
 ## Example
 
+The example app has a playground: change the options, watch the widget update and
+copy the matching code.
+
+![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/modern_navbar/main/screenshots/playground.png)
+
 ```bash
 git clone https://github.com/qalvinahmad/modern_navbar.git
 cd modern_navbar/example

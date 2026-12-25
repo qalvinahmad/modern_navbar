@@ -11,6 +11,7 @@
   never compiled.
 - The example no longer uses `iconly`, which does not compile on current
   Flutter.
+- Example: a playground with a live preview, controls and code to copy.
 
 ## 1.1.0
 
