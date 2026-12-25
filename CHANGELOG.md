@@ -13,6 +13,7 @@
   Flutter.
 - Example: a playground with a live preview, controls and code to copy.
   It also runs online, see the README.
+- Removed the `preview/` reference images from the package.
 
 ## 1.1.0
 
