@@ -4,6 +4,8 @@ Eight ready-made bottom navigation bars for Flutter. They share one `NavItem`
 model, take Material icons, Lottie files or your own widgets, and support
 badges and tooltips.
 
+**[Try it in your browser](https://qalvinahmad.github.io/modern_navbar/)**: change the options and copy the code.
+
 ![The eight navigation bars from the example app](https://raw.githubusercontent.com/qalvinahmad/modern_navbar/main/screenshots/example.png)
 
 | Widget | Layout |
@@ -172,12 +174,11 @@ On screens that are too narrow, the content scales down instead of overflowing.
 The example app has a playground: change the options, watch the widget update and
 copy the matching code.
 
-![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/modern_navbar/main/screenshots/playground.png)
+[![The playground with a live preview, controls and code](https://raw.githubusercontent.com/qalvinahmad/modern_navbar/main/screenshots/playground.png)](https://qalvinahmad.github.io/modern_navbar/)
 
 ```bash
 git clone https://github.com/qalvinahmad/modern_navbar.git
 cd modern_navbar/example
-flutter create --platforms web .
 flutter run -d chrome
 ```
 
