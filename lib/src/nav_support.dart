@@ -1,5 +1,5 @@
 // Shared building blocks for the navigation bars. Not exported.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:lottie/lottie.dart';
 
 import 'nav_item.dart';

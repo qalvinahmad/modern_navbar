@@ -1,6 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_navbar/modern_navbar.dart';
+
+// `find.byTooltip` only knows the tooltip of package:flutter/material.dart.
+Finder byTooltip(String message) => find.byWidgetPredicate(
+    (widget) => widget is Tooltip && widget.message == message);
 
 NavItem item(String label, {String? badge, String? tooltip}) => NavItem(
       label: label,
@@ -54,9 +58,9 @@ void main() {
         await pumpBar(tester, build(taps.add));
 
         expect(find.text('7'), findsOneWidget);
-        expect(find.byTooltip('Second tab'), findsOneWidget);
+        expect(byTooltip('Second tab'), findsOneWidget);
 
-        await tester.tap(find.byTooltip('Second tab'));
+        await tester.tap(byTooltip('Second tab'));
         expect(taps, [1]);
       });
 
@@ -95,12 +99,12 @@ void main() {
           items: tabs,
           centerItem: item('Mid', tooltip: 'mid'),
           currentIndex: 0,
-          onCenterTap: hit): find.byTooltip('mid'),
+          onCenterTap: hit): byTooltip('mid'),
       MinimalShoppingNav(
           items: tabs,
           cartItem: item('Cart', tooltip: 'cart'),
           currentIndex: 0,
-          onCartTap: hit): find.byTooltip('cart'),
+          onCartTap: hit): byTooltip('cart'),
       WorkoutBottomNav(
           items: tabs,
           actionButtonText: 'Start',

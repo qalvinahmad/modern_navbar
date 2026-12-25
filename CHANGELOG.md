@@ -1,5 +1,13 @@
-## Unreleased
+## 2.0.0
 
+Works on Flutter 3.50.
+
+- **Breaking:** uses `package:material_ui` instead of
+  `package:flutter/material.dart`, which Flutter 3.47 deprecated. Needs Flutter
+  3.47 and Dart 3.13 or later.
+- To upgrade, [move your app to `material_ui`](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
+  In an app that has not moved, `ModernBottomNav` does not see your theme: set
+  `isDark` yourself, or stay on 1.1.0.
 - Fixed overflows on narrow screens. `MinimalShoppingNav` overflowed on 360 px
   wide phones, others on 320 px. The content now scales down.
 - `NavItem.badge` and `NavItem.tooltip` now work in every bar. Badges were only
@@ -7,8 +15,6 @@
 - Tabs are announced to screen readers as buttons with a label and state.
 - `ModernBottomNav.isDark` now also applies to the detached button.
 - The shimmer on the detached button no longer darkens the label.
-- Corrected the minimum versions to Flutter 3.27 and Dart 3.6. Older versions
-  never compiled.
 - The example no longer uses `iconly`, which does not compile on current
   Flutter.
 - Example: a playground with a live preview, controls and code to copy.

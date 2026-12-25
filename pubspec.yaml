@@ -1,6 +1,6 @@
 name: modern_navbar
 description: Eight ready-made bottom navigation bars for Flutter with badges, tooltips, Lottie icons, and center or detached action buttons.
-version: 1.1.0
+version: 2.0.0
 homepage: https://github.com/qalvinahmad/modern_navbar
 repository: https://github.com/qalvinahmad/modern_navbar
 issue_tracker: https://github.com/qalvinahmad/modern_navbar/issues
@@ -12,18 +12,19 @@ topics:
   - lottie
 
 environment:
-  sdk: ">=3.6.0 <4.0.0"
-  flutter: ">=3.27.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.4.0
   lottie: ^3.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 screenshots:
   - description: The eight navigation bars from the example app

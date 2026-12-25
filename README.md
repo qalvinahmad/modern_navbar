@@ -25,13 +25,15 @@ badges and tooltips.
 flutter pub add modern_navbar
 ```
 
-Needs Flutter 3.27 or newer. The package depends on
+Needs Flutter 3.47 or newer and an app that uses
+[`material_ui`](https://pub.dev/packages/material_ui). For older apps, use
+version 1.1.0. The package also depends on
 [lottie](https://pub.dev/packages/lottie).
 
 ## Use
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_navbar/modern_navbar.dart';
 
 void main() => runApp(const MaterialApp(home: HomePage()));

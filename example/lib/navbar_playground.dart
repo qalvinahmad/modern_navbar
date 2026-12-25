@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_navbar/modern_navbar.dart';
 
 import 'playground.dart';
@@ -115,7 +115,7 @@ class NavbarPlayground extends StatelessWidget {
   Widget build(BuildContext context) {
     return Playground(
       title: 'modern_navbar',
-      command: 'flutter pub add modern_navbar',
+      command: 'flutter pub add modern_navbar material_ui',
       controls: navbarControls,
       preview: (context, values, set) => ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
@@ -123,7 +123,7 @@ class NavbarPlayground extends StatelessWidget {
       ),
       code: navbarCode,
       app: (code) => """
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_navbar/modern_navbar.dart';
 
 void main() => runApp(const MaterialApp(home: HomePage()));

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:modern_navbar/modern_navbar.dart';
 
 const _home = NavItem(
