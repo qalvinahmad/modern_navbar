@@ -1,3 +1,5 @@
+<p align="center"><img src="screenshots/logo.png" width="96" alt="Modern Navbar icon" /></p>
+
 # modern_navbar
 
 Eight ready-made bottom navigation bars for Flutter. They share one `NavItem`
@@ -183,6 +185,23 @@ git clone https://github.com/qalvinahmad/modern_navbar.git
 cd modern_navbar/example
 flutter run -d chrome
 ```
+
+## Tech stack
+
+Flutter · Dart
+
+## How it works
+
+1. You give a bar a list of `NavItem`s, the current index and an `onTap` callback. The bars keep no state of their own: your app stores the index and rebuilds.
+2. For each item, the bar shows the active or inactive icon. An icon can be Material icon data, the path of a Lottie file, or your own widget.
+3. When the index changes, the selected tab animates to its new look.
+4. In `ModernBottomNav`, the separate round button reports the index after the last tab, so one callback handles everything.
+5. On narrow screens the row is scaled down instead of overflowing, and each tab is announced to screen readers as a button.
+
+## Documentation
+
+- [Documentation](docs/README.md): features, platforms and how to try it
+- [Changelog](CHANGELOG.md): what changed and when
 
 ## License
 
