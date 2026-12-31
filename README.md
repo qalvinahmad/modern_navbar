@@ -187,3 +187,13 @@ flutter run -d chrome
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Previews
+
+| | |
+|---|---|
+| ![](assets/previews/preview-1.png) | ![](assets/previews/preview-2.png) |
+| ![](assets/previews/preview-3.png) | ![](assets/previews/preview-4.png) |
+| ![](assets/previews/preview-5.png) | ![](assets/previews/preview-6.png) |
+
+[Watch the demo video](assets/demo.mp4)
